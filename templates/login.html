@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Login Container */
+  .login-container {
+    max-width: 450px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  /* Heading */
+  .login-container h2 {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    position: relative;
+  }
+
+  .login-container h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #007bff;
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Form Fields */
+  .login-container label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+    display: block;
+  }
+
+  .login-container input {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: none !important;
+    transition: 0.3s;
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  .login-container input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0,123,255,0.2) !important;
+  }
+
+  /* Submit Button */
+  .login-container .btn-primary {
+    width: 100%;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s;
+    padding: 10px;
+  }
+
+  .login-container .btn-primary:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+  }
+
+  /* Links */
+  .login-container .extra-links {
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .login-container .extra-links a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .login-container .extra-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* Fade In Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="container">
+  <div class="login-container">
+    <h2>Login</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {% for fm in form %}
+        <div class="mb-3">
+          {{ fm.label_tag }}
+          {{ fm }}
+          <small class="text-danger">{{ fm.errors|striptags }}</small>
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary mt-3">Login</button>
+    </form>
+    
+    <div class="extra-links">
+      <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

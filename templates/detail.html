@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Event Details{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Main container */
+  .event-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  /* Event Heading */
+  .event-container h2 {
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Event Details */
+  .event-detail p {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 10px;
+  }
+
+  .event-detail b {
+    color: #000;
+  }
+
+  /* Booking Section */
+  .booking-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f1f9f2;
+    border-radius: 12px;
+    border: 1px solid #d4edda;
+  }
+
+  .booking-section h4 {
+    font-weight: 700;
+    color: #28a745;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .booking-section form input {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+  }
+
+  .booking-section form input:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 8px rgba(40,167,69,0.2);
+  }
+
+  .btn-primary {
+    width: 100%;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+  }
+
+  /* Fade In Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="container">
+  <div class="event-container">
+    <h2>{{ event.name }}</h2>
+    <div class="event-detail">
+      <p>{{ event.description }}</p>
+      <p><b>Location:</b> {{ event.location }}</p>
+      <p><b>Date:</b> {{ event.date }}</p>
+      <p><b>Tickets Left:</b> {{ event.available_tickets }}</p>
+    </div>
+
+    {% if user.is_authenticated %}
+      <div class="booking-section mt-4">
+        <h4>Book Tickets</h4>
+        <form method="POST" class="mt-2">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary mt-3">Book Now</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="text-danger text-center mt-3"><b>Login to book tickets.</b></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

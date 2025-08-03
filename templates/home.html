@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<style>
+  /* Page Background */
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Heading */
+  h1 {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #007bff;
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Card Styles */
+  .card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    background: #fff;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #34495e;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+    color: #555;
+    min-height: 60px;
+  }
+
+  .card p {
+    margin-bottom: 8px;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: #007bff;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+    border-radius: 8px;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+  }
+
+  /* Responsive spacing */
+  .card-body {
+    padding: 1.5rem;
+  }
+</style>
+
+<div class="container mt-5">
+  <h1 class="mb-4">Upcoming Events</h1>
+  <div class="row">
+    {% for event in events %}
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ event.name }}</h5>
+          <p class="card-text">{{ event.description|truncatewords:15 }}</p>
+          <p><b>Date:</b> {{ event.date }}</p>
+          <p><b>Tickets Left:</b> {{ event.available_tickets }}</p>
+          <a href="{% url 'event_detail' event.id %}" class="btn btn-primary btn-sm w-100">View Details</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">No events available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

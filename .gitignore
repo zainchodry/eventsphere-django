@@ -1,0 +1,55 @@
+# ====================================
+# Python & Django .gitignore
+# ====================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+env.bak/
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+db.sqlite3-journal
+
+# Django migrations (ignore pycache only)
+**/migrations/__pycache__/
+# Uncomment below line if you want to ignore all migrations files
+# **/migrations/*.py
+
+# Media / Uploaded files
+media/
+uploads/
+
+# Static files (optional if collected)
+staticfiles/
+static/
+build/
+
+# VSCode / IDE settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment variables / secrets
+.env
+*.env
